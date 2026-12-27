@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Slot Machine Project — 80s 2.0</title>
+    <link rel="stylesheet" href="../css/styles.css" />
+    <script src="../js/app.js" defer></script>
+  </head>
+  <body>
+    <main class="cabinet" aria-label="80s Arcade Slot Machine">
+      <header class="marquee">
+        <p class="marquee-kicker">ARCADE EDITION • 2.0</p>
+        <h1>NEON 80s SLOTS</h1>
+      </header>
+
+      <section class="hud" aria-label="Bankroll and Controls">
+        <div class="led-box">
+          <span class="led-label">BANKROLL</span>
+          <strong id="bankroll" class="led-value">$500</strong>
+        </div>
+        <div class="led-box">
+          <span class="led-label">BET</span>
+          <div class="bet-controls">
+            <button type="button" id="bet-down" aria-label="Decrease bet">-</button>
+            <strong id="bet" class="led-value">$10</strong>
+            <button type="button" id="bet-up" aria-label="Increase bet">+</button>
+          </div>
+        </div>
+        <div class="led-box">
+          <span class="led-label">LAST WIN</span>
+          <strong id="last-win" class="led-value">$0</strong>
+        </div>
+      </section>
+
+      <section class="reel-window" aria-label="Slot Reels">
+        <div class="payline" aria-hidden="true"></div>
+        <div class="reels" id="reels">
+          <div class="reel" data-reel="0"><div class="reel-strip"></div></div>
+          <div class="reel" data-reel="1"><div class="reel-strip"></div></div>
+          <div class="reel" data-reel="2"><div class="reel-strip"></div></div>
+        </div>
+      </section>
+
+      <p id="status" class="status" role="status" aria-live="polite">
+        INSERT COIN — READY TO SPIN
+      </p>
+
+      <footer class="actions">
+        <button type="button" id="spin-btn" class="spin-btn">PULL / SPIN</button>
+        <button type="button" id="reset-btn" class="ghost-btn">REFILL $500</button>
+        <button type="button" id="sound-btn" class="ghost-btn" aria-pressed="true">
+          SFX: ON
+        </button>
+      </footer>
+    </main>
+  </body>
+</html>
