@@ -1,17 +1,17 @@
 const SYMBOLS = [
-  { id: "icon-1", label: "NEON 1", src: "../../assets/icons/image-1.png", mult: 2 },
-  { id: "icon-2", label: "NEON 2", src: "../../assets/icons/image-2.png", mult: 2 },
-  { id: "icon-3", label: "NEON 3", src: "../../assets/icons/image-3.png", mult: 3 },
-  { id: "icon-4", label: "NEON 4", src: "../../assets/icons/image-4.png", mult: 3 },
-  { id: "icon-5", label: "NEON 5", src: "../../assets/icons/image-5.png", mult: 4 },
-  { id: "icon-6", label: "NEON 6", src: "../../assets/icons/image-6.png", mult: 5 },
-  { id: "icon-7", label: "NEON 7", src: "../../assets/icons/image-7.png", mult: 8 },
-  { id: "icon-8", label: "NEON 8", src: "../../assets/icons/image-8.png", mult: 12 },
-  { id: "icon-9", label: "JACKPOT", src: "../../assets/icons/image-9.png", mult: 25 },
+  { id: "cherry",  label: "CHERRY",   src: "../../assets/icons/icon-cherry.png", mult: 2 },
+  { id: "tape",    label: "CASSETTE", src: "../../assets/icons/icon-tape.png",   mult: 2 },
+  { id: "bolt",    label: "TURBO",    src: "../../assets/icons/icon-bolt.png",   mult: 3 },
+  { id: "grid",    label: "GRID",     src: "../../assets/icons/icon-grid.png",   mult: 3 },
+  { id: "star",    label: "STAR",     src: "../../assets/icons/icon-star.png",   mult: 4 },
+  { id: "bar",     label: "BAR",      src: "../../assets/icons/icon-bar.png",    mult: 5 },
+  { id: "gem",     label: "GEM",      src: "../../assets/icons/icon-gem.png",    mult: 8 },
+  { id: "arcade",  label: "ARCADE",   src: "../../assets/icons/icon-arcade.png", mult: 12 },
+  { id: "seven",   label: "777",      src: "../../assets/icons/icon-777.png",    mult: 25 },
 ];
 
-const FALLBACK_IMAGE = "../../assets/icons/image.png";
-const BET_STEPS = [5, 10, 25, 50, 100];
+const FALLBACK_IMAGE = "../../assets/images/image.png";
+const BET_STEPS = [5, 10, 15, 25, 50, 100];
 const STORAGE_KEY = "slot_machine_80s_v2_state";
 const STARTING_BANKROLL = 500;
 
@@ -98,7 +98,7 @@ function initReels() {
 
 function getTileStep() {
   const styles = getComputedStyle(document.documentElement);
-  return parseFloat(styles.getPropertyValue("--icon-size")) || 112;
+  return parseFloat(styles.getPropertyValue("--icon-size")) || 120;
 }
 
 function setReelIndex(reelIdx, symbolIndex, instant = false) {
@@ -139,9 +139,10 @@ function evaluatePayout(picks, bet) {
   }
   if (a.id === b.id || b.id === c.id || a.id === c.id) {
     const pair = a.id === b.id || a.id === c.id ? a : b;
+    const pairMult = Math.max(1, Math.round(pair.mult * 0.25));
     return {
-      payout: Math.max(bet, Math.round(pair.mult * 0.5) * (bet / 5)),
-      label: "NEON PAIR!",
+      payout: Math.max(bet, bet * pairMult),
+      label: `NEON PAIR (${pair.label})!`,
     };
   }
   return { payout: 0, label: "NO MATCH — TRY AGAIN" };
