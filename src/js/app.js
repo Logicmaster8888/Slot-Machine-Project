@@ -1,13 +1,10 @@
 const SYMBOLS = [
-  { id: "cherry",  label: "CHERRY",   src: "../../assets/icons/icon-cherry.png", mult: 2 },
-  { id: "tape",    label: "CASSETTE", src: "../../assets/icons/icon-tape.png",   mult: 2 },
-  { id: "bolt",    label: "TURBO",    src: "../../assets/icons/icon-bolt.png",   mult: 3 },
-  { id: "grid",    label: "GRID",     src: "../../assets/icons/icon-grid.png",   mult: 3 },
-  { id: "star",    label: "STAR",     src: "../../assets/icons/icon-star.png",   mult: 4 },
-  { id: "bar",     label: "BAR",      src: "../../assets/icons/icon-bar.png",    mult: 5 },
-  { id: "gem",     label: "GEM",      src: "../../assets/icons/icon-gem.png",    mult: 8 },
-  { id: "arcade",  label: "ARCADE",   src: "../../assets/icons/icon-arcade.png", mult: 12 },
-  { id: "seven",   label: "777",      src: "../../assets/icons/icon-777.png",    mult: 25 },
+  { id: "clover",  label: "CLOVER",  src: "../../assets/icons/clover.png",  mult: 2 },
+  { id: "bell",    label: "BELL",    src: "../../assets/icons/bell.png",    mult: 3 },
+  { id: "bar",     label: "BAR",     src: "../../assets/icons/bar.png",     mult: 5 },
+  { id: "diamond", label: "DIAMOND", src: "../../assets/icons/diamond.png", mult: 8 },
+  { id: "crown",   label: "CROWN",   src: "../../assets/icons/crown.png",   mult: 12 },
+  { id: "seven",   label: "777",     src: "../../assets/icons/seven.png",   mult: 25 },
 ];
 
 const FALLBACK_IMAGE = "../../assets/images/image.png";
