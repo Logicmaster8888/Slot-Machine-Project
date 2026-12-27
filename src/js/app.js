@@ -1,16 +1,16 @@
 const SYMBOLS = [
-  { id: "s1", src: "../../assets/images/image-1.png", mult: 2 },
-  { id: "s2", src: "../../assets/images/image-2.png", mult: 2 },
-  { id: "s3", src: "../../assets/images/image-3.png", mult: 3 },
-  { id: "s4", src: "../../assets/images/image-4.png", mult: 3 },
-  { id: "s5", src: "../../assets/images/image-5.png", mult: 4 },
-  { id: "s6", src: "../../assets/images/image-6.png", mult: 5 },
-  { id: "s7", src: "../../assets/images/image-7.png", mult: 8 },
-  { id: "s8", src: "../../assets/images/image-8.png", mult: 12 },
-  { id: "s9", src: "../../assets/images/image-9.png", mult: 25 },
+  { id: "icon-1", label: "NEON 1", src: "../../assets/icons/image-1.png", mult: 2 },
+  { id: "icon-2", label: "NEON 2", src: "../../assets/icons/image-2.png", mult: 2 },
+  { id: "icon-3", label: "NEON 3", src: "../../assets/icons/image-3.png", mult: 3 },
+  { id: "icon-4", label: "NEON 4", src: "../../assets/icons/image-4.png", mult: 3 },
+  { id: "icon-5", label: "NEON 5", src: "../../assets/icons/image-5.png", mult: 4 },
+  { id: "icon-6", label: "NEON 6", src: "../../assets/icons/image-6.png", mult: 5 },
+  { id: "icon-7", label: "NEON 7", src: "../../assets/icons/image-7.png", mult: 8 },
+  { id: "icon-8", label: "NEON 8", src: "../../assets/icons/image-8.png", mult: 12 },
+  { id: "icon-9", label: "JACKPOT", src: "../../assets/icons/image-9.png", mult: 25 },
 ];
 
-const FALLBACK_IMAGE = "../../assets/images/image.png";
+const FALLBACK_IMAGE = "../../assets/icons/image.png";
 const BET_STEPS = [5, 10, 25, 50, 100];
 const STORAGE_KEY = "slot_machine_80s_v2_state";
 const STARTING_BANKROLL = 500;
@@ -85,7 +85,7 @@ function initReels() {
     repeated.forEach((sym) => {
       const img = document.createElement("img");
       img.src = sym.src;
-      img.alt = sym.id;
+      img.alt = sym.label;
       img.onerror = () => {
         img.onerror = null;
         img.src = FALLBACK_IMAGE;
@@ -98,7 +98,7 @@ function initReels() {
 
 function getTileStep() {
   const styles = getComputedStyle(document.documentElement);
-  return parseFloat(styles.getPropertyValue("--icon-size")) || 104;
+  return parseFloat(styles.getPropertyValue("--icon-size")) || 112;
 }
 
 function setReelIndex(reelIdx, symbolIndex, instant = false) {
@@ -135,7 +135,7 @@ function renderHud() {
 function evaluatePayout(picks, bet) {
   const [a, b, c] = picks;
   if (a.id === b.id && b.id === c.id) {
-    return { payout: bet * a.mult, label: `JACKPOT 3x ${a.id.toUpperCase()}!` };
+    return { payout: bet * a.mult, label: `JACKPOT 3x ${a.label}!` };
   }
   if (a.id === b.id || b.id === c.id || a.id === c.id) {
     const pair = a.id === b.id || a.id === c.id ? a : b;
